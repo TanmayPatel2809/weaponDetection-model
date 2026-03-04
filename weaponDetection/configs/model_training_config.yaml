@@ -1,0 +1,62 @@
+defaults:
+  - model_config_schema
+  - override hydra/job_logging: custom
+  - override hydra/hydra_logging: disabled
+  - _self_
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .
+
+model_name: yolo26n.pt
+
+training_params:
+  epochs: 50
+  imgsz: 480
+  batch: 20
+  device: 0
+  
+  cache: false
+  amp: true
+  workers: 10
+  
+  augment: true
+  mosaic: 1.0
+  mixup: 0.1
+  copy_paste: 0.1
+  erasing: 0.5
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  
+  optimizer: SGD
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  
+  patience: 15
+  
+  name: weapon_detection
+  verbose: true
+
+dataset:
+  data_dir: data/weaponDetection
+  data_yaml: data/weaponDetection/data.yaml
+  train_dir: data/weaponDetection/train
+  val_dir: data/weaponDetection/valid
+  test_dir: data/weaponDetection/test
+
+gcs:
+  gcs_base_path: gs://my_bucket_2003/weapon_detection_models
+  model_save_path: models/weapon_detector.pt
+  dataset_path: null
+
+local_model_save_path: artifacts/yolo_tuned.pt
+runs_dir: runs/detect
+log_metrics: true
+
+infrastructure:
+  project_id: gen-lang-client-0958213549
